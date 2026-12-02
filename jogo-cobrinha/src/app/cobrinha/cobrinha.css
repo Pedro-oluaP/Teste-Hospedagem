@@ -1,0 +1,86 @@
+.jogo {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(20, 20px);
+  background-color: #2e4a35;
+  border: 4px solid #81c784;
+  border-radius: 6px;
+}
+
+.casa {
+  width: 20px;
+  height: 20px;
+}
+
+.corpo {
+  background-color: #66bb6a;
+  border-radius: 4px;
+}
+
+.cabeca {
+  background-color: #c5e1a5;
+  border-radius: 6px;
+}
+
+.comida {
+  background-color: #ff7043;
+  border-radius: 50%;
+}
+
+.painel {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #263d2b;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.placar {
+  display: flex;
+  gap: 8px;
+}
+
+.caixa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #1b2a1f;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.caixa strong {
+  font-size: 26px;
+  color: #a5d6a7;
+}
+
+p {
+  margin: 0;
+}
+
+.aviso {
+  color: #ffab91;
+  font-weight: bold;
+}
+
+select,
+button {
+  font-size: 15px;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+button {
+  background-color: #81c784;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}

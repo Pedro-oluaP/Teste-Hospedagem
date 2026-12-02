@@ -1,0 +1,38 @@
+<div class="jogo">
+  <div class="tabuleiro">
+    @for (linha of linhas; track linha) {
+      @for (coluna of colunas; track coluna) {
+        <div class="casa" [class]="classeDaCasa(linha, coluna)"></div>
+      }
+    }
+  </div>
+
+  <aside class="painel">
+    <div class="placar">
+      <div class="caixa">
+        <small>Pontuação</small>
+        <strong>{{ pontuacao() }}</strong>
+      </div>
+      <div class="caixa">
+        <small>Recorde</small>
+        <strong>{{ recorde() }}</strong>
+      </div>
+    </div>
+
+    @if (estado() === 'fim') {
+      <p class="aviso">A cobrinha bateu! Você fez {{ pontuacao() }} pontos.</p>
+    }
+
+    @if (estado() === 'jogando') {
+      <p>Use as setas do teclado para mudar a direção.</p>
+    } @else {
+      <label for="dificuldade">Dificuldade</label>
+      <select id="dificuldade" [(ngModel)]="velocidade">
+        <option [ngValue]="220">Fácil</option>
+        <option [ngValue]="150">Médio</option>
+        <option [ngValue]="90">Difícil</option>
+      </select>
+      <button (click)="comecar()">{{ estado() === 'fim' ? 'Jogar de novo' : 'Começar' }}</button>
+    }
+  </aside>
+</div>
